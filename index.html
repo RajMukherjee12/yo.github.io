@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <p class="small">Hey <span id="to"></span>,</p>
+  <h1 id="typed" aria-live="polite"></h1>
+  <p class="counter">We've been together for <b id="days">0</b> days, and I'd pick every one again.</p>
+  <button class="btn" id="start">Open your surprise</button>
+</header>
+
+<main id="main" hidden>
+  <section>
+    <h2>Puzzle 1: put us back together</h2>
+    <p class="hint">Slide the pieces until our photo is complete. <span id="moves">0</span> moves.</p>
+    <div id="slide" class="slide"></div>
+    <button class="btn ghost" id="shuffle">Shuffle again</button>
+    <p class="win" id="win1"></p>
+  </section>
+
+  <section>
+    <h2>Puzzle 2: find the matching pairs</h2>
+    <p class="hint">Flip two cards at a time. <span id="tries">0</span> tries.</p>
+    <div id="memory" class="memory"></div>
+    <p class="win" id="win2"></p>
+  </section>
+
+  <section>
+    <h2>Us, in pictures</h2>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <section class="ask">
+    <h2 id="q">Will you stay with me forever?</h2>
+    <div class="answers">
+      <button class="btn" id="yes">Yes</button>
+      <button class="btn ghost" id="no">No</button>
+    </div>
+    <article id="letter" class="letter" hidden></article>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

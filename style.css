@@ -1,0 +1,70 @@
+:root{
+  --wine:#2b0f1f; --plum:#4a1b35; --rose:#ff5c8a; --blush:#ffdce4; --gold:#f4c27a;
+  --text:#fff4f6;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;color:var(--text);line-height:1.6;
+  background:radial-gradient(circle at 20% 0%,var(--plum),var(--wine) 60%) fixed;min-height:100vh;
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero,main{position:relative;z-index:1}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1.2rem}
+h1,h2,.small{font-family:'Caveat',cursive;font-weight:700}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1.05;max-width:14ch;min-height:2.2em}
+h1::after{content:"|";animation:blink 1s steps(2) infinite;color:var(--rose)}
+.small{font-size:1.8rem;color:var(--gold)}
+.counter{max-width:40ch;color:var(--blush)}
+.counter b{color:var(--gold);font-size:1.3em}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--blush);margin-bottom:.4rem}
+.btn{
+  font:500 1rem 'DM Sans',sans-serif;padding:.8rem 1.8rem;border:2px solid var(--rose);border-radius:999px;
+  background:var(--rose);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:scale(1.07);box-shadow:0 0 24px rgba(255,92,138,.6)}
+.btn.ghost{background:transparent;color:var(--blush)}
+.btn:focus-visible,.tile:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:640px;margin:0 auto;padding:0 1.2rem 5rem}
+main section{padding:3.5rem 0;text-align:center}
+.hint{color:var(--blush);opacity:.8;margin-bottom:1rem}
+
+.slide{
+  --img:url(photos/us.jpg);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(92vw,360px);aspect-ratio:1;margin:0 auto 1rem;
+  background:var(--wine);padding:4px;border-radius:14px;border:2px solid var(--gold);
+}
+.tile{
+  border-radius:6px;cursor:pointer;background-image:var(--img),linear-gradient(135deg,var(--rose),var(--gold));
+  background-size:300% 300%,cover;transition:transform .15s;border:0;
+}
+.tile:hover{transform:scale(.96)}
+.tile.empty{visibility:hidden}
+.slide.done{gap:0}.slide.done .tile{border-radius:0}.slide.done .tile.empty{visibility:visible}
+
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(92vw,360px);margin:0 auto}
+.card{aspect-ratio:1;perspective:600px;background:none;border:0;cursor:pointer;font-size:2rem}
+.card span{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;backface-visibility:hidden;transition:transform .45s}
+.card{position:relative}
+.card .front{background:linear-gradient(135deg,var(--rose),#b8316a)}
+.card .back{background:var(--blush);transform:rotateY(180deg)}
+.card.on .front{transform:rotateY(180deg)}
+.card.on .back{transform:rotateY(0)}
+.card.found .back{background:var(--gold);animation:pop .5s}
+
+.win{min-height:1.6em;margin-top:.8rem;font-family:'Caveat',cursive;font-size:1.7rem;color:var(--gold)}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1rem}
+.gallery figure{background:#fff;color:var(--wine);padding:.6rem .6rem 1rem;border-radius:4px;transform:rotate(var(--r));transition:transform .3s}
+.gallery figure:hover{transform:rotate(0) scale(1.06)}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--blush);display:block}
+.gallery figcaption{font-family:'Caveat',cursive;font-size:1.3rem;margin-top:.4rem}
+
+.answers{display:flex;gap:1rem;justify-content:center;margin:1.5rem 0;min-height:60px;position:relative}
+.letter{background:var(--blush);color:var(--wine);padding:1.8rem;border-radius:10px;font-family:'Caveat',cursive;font-size:1.5rem;text-align:left;animation:pop .8s;white-space:pre-line}
+.fall{position:fixed;top:-2rem;z-index:5;pointer-events:none;animation:fall linear forwards}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
